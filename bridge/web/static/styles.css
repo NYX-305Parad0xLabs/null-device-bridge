@@ -1,0 +1,165 @@
+:root {
+  --bg: #091119;
+  --panel: #0f1d2c;
+  --panel-soft: #132538;
+  --line: rgba(136, 164, 193, 0.14);
+  --ink: #eef5ff;
+  --muted: #92a8c2;
+  --accent: #47c0ff;
+  --shadow: 0 22px 60px rgba(0, 0, 0, 0.3);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(71, 192, 255, 0.16), transparent 25%),
+    radial-gradient(circle at bottom right, rgba(72, 255, 179, 0.12), transparent 22%),
+    var(--bg);
+}
+
+.shell {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar,
+.panel,
+.hero-card,
+.device-card,
+.stack-item,
+.capability-button {
+  border: 1px solid var(--line);
+  background: rgba(15, 29, 44, 0.86);
+  box-shadow: var(--shadow);
+}
+
+.sidebar {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+}
+
+.sidebar h1,
+.panel h2,
+.device-card h3,
+.stack-item h3 {
+  margin: 0;
+}
+
+.sidebar p,
+.panel span,
+.stack-item small,
+.device-card small,
+.device-card p {
+  color: var(--muted);
+}
+
+button {
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.sidebar > button,
+.stack-item button {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(71, 192, 255, 0.26);
+  background: rgba(71, 192, 255, 0.14);
+}
+
+.content {
+  padding: 22px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.hero-card,
+.panel,
+.device-card,
+.stack-item,
+.capability-button {
+  border-radius: 20px;
+}
+
+.hero-card {
+  padding: 18px;
+}
+
+.hero-card span,
+.panel-head span {
+  color: var(--muted);
+}
+
+.hero-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 28px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.panel {
+  padding: 18px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.device-grid,
+.stack,
+.capability-list {
+  display: grid;
+  gap: 12px;
+}
+
+.device-card,
+.capability-button {
+  padding: 14px;
+  text-align: left;
+}
+
+.device-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.device-card.selected {
+  outline: 2px solid rgba(71, 192, 255, 0.42);
+}
+
+.result-box {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+@media (max-width: 1100px) {
+  .shell,
+  .layout,
+  .hero {
+    grid-template-columns: 1fr;
+  }
+}

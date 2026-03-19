@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>null-device-bridge</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <h1>null-device-bridge</h1>
+      <p>Secure local-first hardware bridge for the Parad0x ecosystem.</p>
+      <button id="discoverButton">Run discovery</button>
+      <section class="panel">
+        <h2>Rules engine</h2>
+        <div id="rulesList"></div>
+      </section>
+      <section class="panel">
+        <h2>Approvals</h2>
+        <div id="approvalList"></div>
+      </section>
+    </aside>
+    <main class="content">
+      <section class="hero">
+        <div class="hero-card">
+          <span>Registry</span>
+          <strong id="deviceCount">0 devices</strong>
+        </div>
+        <div class="hero-card">
+          <span>Health checks</span>
+          <strong id="healthCount">0 monitored</strong>
+        </div>
+        <div class="hero-card">
+          <span>Audit log</span>
+          <strong id="auditCount">0 events</strong>
+        </div>
+      </section>
+      <section class="layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Device registry</h2>
+            <span>Capabilities and local bridge posture</span>
+          </div>
+          <div id="deviceGrid" class="device-grid"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Action console</h2>
+            <span>Trigger commands against fake devices and review outcomes</span>
+          </div>
+          <div id="actionConsole" class="action-console">
+            <p>Select a device to test a capability.</p>
+          </div>
+        </div>
+      </section>
+      <section class="layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Device health</h2>
+            <span>Live monitor status for the bridge</span>
+          </div>
+          <div id="healthList" class="stack"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Audit history</h2>
+            <span>Every bridge action, discovery event, and approval flow</span>
+          </div>
+          <div id="auditList" class="stack"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
